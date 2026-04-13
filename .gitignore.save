@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environments
+venv/
+env/
+
+# Mac
+.DS_Store
+
+# Data (VERY IMPORTANT)
+data/
+dataset/
+
+# Models
+*.pth
+*.pt
+*.h5
+
+# Logs
+logs/
+*.log
+
+
+
+
+exit
+
+
+
+
+

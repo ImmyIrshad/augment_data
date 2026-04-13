@@ -1,0 +1,95 @@
+# Apple Rootstock Classification - Data Augmentation Configuration
+
+data:
+  raw_dir: "data/raw"
+  augmented_dir: "data/augmented"
+  classes:
+    - M9
+    - M7
+    - MM111
+    - MM106
+  image_size: 224
+  target_images_per_class: 120  # Target per class after augmentation
+  seed: 42
+
+augmentation:
+  horizontal_flip: true
+  vertical_flip: true
+  rotation_limit: 35
+  brightness_contrast: true
+  hue_saturation: true
+  gaussian_blur: true
+  motion_blur: true
+  median_blur: true
+  random_crop: true
+  elastic_transform: true
+  grid_distortion: true
+  optical_distortion: true
+  sharpen: true
+  clahe: true
+  coarse_dropout: true
+  random_shadow: true
+  random_fog: true
+  gauss_noise: true
+  shift_scale_rotate: true
+
+  # Pipeline probability weights (must sum to 1.0)
+  pipeline_weights:
+    light: 0.20
+    medium: 0.45
+    heavy: 0.35
+
+  # Light pipeline settings
+  light:
+    crop_scale: [0.85, 1.0]
+    crop_ratio: [0.9, 1.1]
+    brightness_limit: 0.15
+    contrast_limit: 0.15
+    hue_shift_limit: 8
+    sat_shift_limit: 15
+    val_shift_limit: 10
+    blur_limit: [3, 5]
+
+  # Medium pipeline settings
+  medium:
+    crop_scale: [0.70, 1.0]
+    crop_ratio: [0.8, 1.2]
+    rotation_limit: 25
+    brightness_limit: 0.25
+    contrast_limit: 0.25
+    hue_shift_limit: 15
+    sat_shift_limit: 25
+    val_shift_limit: 20
+    blur_limit: [3, 7]
+    sharpen_alpha: [0.1, 0.3]
+    clahe_clip_limit: 3.0
+
+  # Heavy pipeline settings
+  heavy:
+    crop_scale: [0.55, 1.0]
+    crop_ratio: [0.75, 1.33]
+    rotation_limit: 35
+    brightness_limit: 0.35
+    contrast_limit: 0.35
+    hue_shift_limit: 20
+    sat_shift_limit: 35
+    val_shift_limit: 30
+    blur_limit: [3, 9]
+    motion_blur_limit: 9
+    shift_limit: 0.1
+    scale_limit: 0.15
+    elastic_alpha: 80
+    elastic_sigma: 10
+    grid_distortion_steps: 5
+    grid_distort_limit: 0.2
+    optical_distort_limit: 0.15
+    sharpen_alpha: [0.1, 0.5]
+    clahe_clip_limit: 4.0
+    coarse_dropout_max_holes: 8
+    coarse_dropout_max_height: 20
+    coarse_dropout_max_width: 20
+    fog_coef_range: [0.05, 0.2]
+
+output:
+  jpeg_quality: 95
+  copy_originals: true
